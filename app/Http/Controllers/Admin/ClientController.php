@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Clients;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class CListController extends Controller
+class ClientController extends Controller
 {
     public function index()
     {

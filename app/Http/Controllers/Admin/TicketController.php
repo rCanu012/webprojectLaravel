@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Tickets;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class TListController extends Controller
+class TicketController extends Controller
 {
     public function index()
     {

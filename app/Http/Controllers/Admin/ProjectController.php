@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Projects;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class PListController extends Controller
+class ProjectController extends Controller
 {
     public function index()
     {
