@@ -27,7 +27,9 @@
             <a href="{{ route('dashboard') }}" style="{{ request()->routeIs('dashboard') ? 'background-color: black;' : '' }}">Dashboard</a>
             <a href="{{ route('projects.list') }}" style="{{ request()->routeIs('projects.*') ? 'background-color: black;' : '' }}">Project List</a>
             <a href="{{ route('tickets.list') }}" style="{{ request()->routeIs('tickets.*') ? 'background-color: black;' : '' }}">Ticket List</a>
+            @if (auth()->user()->role === 'admin')
             <a href="{{ route('clients.list') }}" style="{{ request()->routeIs('clients.*') ? 'background-color: black;' : '' }}">Clients</a>
+            @endif
             <a href="{{ route('profile.edit') }}" style="{{ request()->routeIs('profile.*') ? 'background-color: black;' : '' }}">Profile</a>
         </aside>
 

@@ -22,6 +22,8 @@ return new class extends Migration
             $table->enum('status', ['waiting', 'in progress', 'finished'])->default('waiting');
             $table->enum('priority', ['normal', 'urgent'])->default('normal');
             $table->enum('type', ['included', 'billable'])->default('included');
+
+            $table->float('time_spent')->default(0);
             
             $table->timestamps();
         });

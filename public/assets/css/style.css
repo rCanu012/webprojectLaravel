@@ -941,3 +941,33 @@ nav a {
 .titanic {
     display: none;
 }
+
+.client-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: row; /* Force la ligne */
+    align-items: center;
+    gap: 15px; /* L'espace entre les deux boutons */
+}
+
+.delete-style {
+    background-color: transparent !important;
+    color: #d32f2f !important;
+    border: 1px solid #d32f2f !important;
+}
+
+.delete-style:hover {
+    background-color: #fdeaea !important;
+}
+
+.header-actions form {
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+}

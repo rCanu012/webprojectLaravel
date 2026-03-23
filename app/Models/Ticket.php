@@ -20,6 +20,7 @@ class Ticket extends Model
         'status',
         'priority',
         'type',
+        'time_spent'
     ];
 
     public function client(): BelongsTo
@@ -35,5 +36,17 @@ class Ticket extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
+    }
+
+    public function getFormattedTimeAttribute()
+    {
+        $hours = floor($this->time_spent);
+        $minutes = ($this->time_spent - $hours) * 60;
+        
+        if ($hours == 0) {
+            return "{$minutes}m";
+        }
+        
+        return "{$hours}h " . ($minutes > 0 ? "{$minutes}m" : "");
     }
 }

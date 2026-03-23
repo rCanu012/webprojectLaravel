@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="dashboard-content">
-    <h1 class="main-title">Global Activity</h1>
+    <h1 class="main-title">Welcome {{auth()->user()->firstname}}</h1>
     
     <div class="stats-grid">
         <div class="stat-card urgent">
@@ -33,23 +33,22 @@
                     <tr>
                         <th>Project</th>
                         <th>Client</th>
-                        <th>Progress</th>
+                        <th>Budgeted hours</th>
                     </tr>
                 </thead>
                 <tbody>
+                    @foreach($projects as $project)
                     <tr>
-                        <td><strong>Web App</strong></td>
-                        <td>Client X</td>
-                        <td>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill p-30">30%</div>
-                            </div>
-                        </td>
+                        <td><strong>{{ $project->name }}</strong></td>
+                        <td>{{ $project->client->name }}</td>
+                        <td>{{ $project->budgeted_hours }}</td>
                     </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
 
+        @if (auth()->user()->role === 'admin')
         <div class="table-container" style="margin-bottom: 0;">
             <div class="table-header">
                 <h2>New Clients</h2>
@@ -63,13 +62,16 @@
                     </tr>
                 </thead>
                 <tbody>
+                    @foreach($clients as $client)
                     <tr>
-                        <td><strong>Client Y</strong></td>
-                        <td>lebron@james.com</td>
+                        <td><strong>{{$client->name}}</strong></td>
+                        <td>{{$client->email}}</td>
                     </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
+        @endif
     </div>
 
     <div class="table-container">
@@ -85,19 +87,17 @@
                     <th>Status</th>
                     <th>Priority</th>
                     <th>Client</th>
-                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
+                @foreach($tickets as $ticket)
                 <tr>
-                    <td>Random Bug</td>
-                    <td><span class="badge">In progress</span></td>
-                    <td style="color: red; font-weight: bold;">Urgent</td>
-                    <td>Client X</td>
-                    <td>
-                        <a class="goTo-btn" href="#">See</a>
-                    </td>
+                    <td>{{$ticket->name}}</td>
+                    <td><span class="badge">{{$ticket->status}}</span></td>
+                    <td>{{$ticket->priority}}</td>
+                    <td>{{$ticket->client->name}}</td>
                 </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

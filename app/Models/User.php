@@ -38,4 +38,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Ticket::class);
     }
+
+    public function projects(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class);
+    }
 }

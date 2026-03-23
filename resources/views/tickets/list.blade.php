@@ -1,13 +1,13 @@
 @extends('layouts.mainLayout')
 
-@section('title', 'Projects : list')
+@section('title', 'Tickets : list')
 
 @section('content')
     <div class="mainWindow">
             <div class="table-container">
                 <div class="table-header">
                     <h2>Tickets</h2>
-                    <a class="newClient-btn" href="a_ticketNew.html">New Ticket</a>
+                    <a class="newClient-btn" href="{{ route('tickets.create') }}">New Ticket</a>
                 </div>
                 <h2 class ="search-title">Search</h2>
                 <input type="text" placeholder="Name, status, priority, type or client" class="inputBox search-input" id="search-bar"/>
@@ -26,24 +26,36 @@
                         <th>Action</th>
                     </thead>
                     <tbody>
-                            <tr>
-                                <td>Random Bug</td>
-                                <td class="notME">This is a random Bug</td>
-                                <td><span class="badge">In progress</span></td>
-                                <td>Urgent</td>
-                                <td>Included</td>
-                                <td class="notME">2h</td>
-                                <td>Client X</td>
-                                <td class="notME">
-                                    <div>Cowerker A</div>
-                                    <div>Cowerker B</div>
-                                    <div>Cowerker C</div>
-                                </td>
-                                <td class="notME">
-                                    <a class="goTo-btn" href="a_ticketDetail.html">See</a>
-                                    <a class="goTo-btn edit-btn" href="a_ticketEdit.html">Edit</a>
-                                </td>
-                            </tr>
+                        @foreach($tickets as $ticket)
+                        <tr>
+                            <td>{{$ticket->name}}</td>
+                            <td class="notME">{{$ticket->description}}</td>
+                            <td><span class="badge">{{$ticket->status}}</span></td>
+                            <td>{{$ticket->priority}}</td>
+                            <td>{{$ticket->type}}</td>
+                            <td class="notME">{{$ticket->time_spent}}</td>
+                            <td>{{ $ticket->client?->name ?? 'No Client' }}</td>
+                            <td class="notME">
+                                @foreach($ticket->users as $user)
+                                    <div>{{ $user->firstname }} {{ $user->lastname }}</div>
+                                @endforeach
+                                
+                                @if($ticket->users->isEmpty())
+                                    <div style="color: gray; font-style: italic;">No coworkers</div>
+                                @endif
+                            </td>
+                            <td class="notME">
+                                <a class="goTo-btn" href="{{ route('tickets.show', $ticket->id) }}">See</a>
+                                <a class="goTo-btn edit-btn" href="{{ route('tickets.edit', $ticket->id) }}">Edit</a>
+                                <form action="{{ route('tickets.destroy') }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <input type="hidden" name="id" value="{{ $ticket->id }}">
+                                    <button type="submit">supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
