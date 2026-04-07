@@ -20,22 +20,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
     Route::get('/projects/list', [ProjectController::class, 'index'])->middleware(['auth', 'verified'])->name('projects.list');
-    Route::delete('/projects', [ProjectController::class, 'destroy'])->name('projects.destroy');
-    Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
-    Route::post('/projects/store', [ProjectController::class, 'store'])->name('projects.store');
-    Route::get('/projects/{id}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
-    Route::put('/projects/{id}/update', [ProjectController::class, 'update'])->name('projects.update');
-    Route::get('/projects/{id}/show', [ProjectController::class, 'show'])->name('projects.show');
+    Route::delete('/projects', [ProjectController::class, 'destroy'])->middleware(['auth', 'verified'])->name('projects.destroy');
+    Route::get('/projects/create', [ProjectController::class, 'create'])->middleware(['auth', 'verified'])->name('projects.create');
+    Route::post('/projects/store', [ProjectController::class, 'store'])->middleware(['auth', 'verified'])->name('projects.store');
+    Route::get('/projects/{id}/edit', [ProjectController::class, 'edit'])->middleware(['auth', 'verified'])->name('projects.edit');
+    Route::put('/projects/{id}/update', [ProjectController::class, 'update'])->middleware(['auth', 'verified'])->name('projects.update');
+    Route::get('/projects/{id}/show', [ProjectController::class, 'show'])->middleware(['auth', 'verified'])->name('projects.show');
 
     Route::get('/tickets/list', [TicketController::class, 'index'])->middleware(['auth', 'verified'])->name('tickets.list');
-    Route::delete('/tickets', [TicketController::class, 'destroy'])->name('tickets.destroy');
-    Route::get('/tickets/{id}/show', [TicketController::class, 'show'])->name('tickets.show');
-    Route::put('/tickets/{id}/time_update', [TicketController::class, 'timeUpdate'])->name('tickets.time_update');
-    Route::patch('/tickets/{id}/status', [TicketController::class, 'updateStatus'])->name('tickets.status_update');
-    Route::get('/tickets/{id}/edit', [TicketController::class, 'edit'])->name('tickets.edit');
-    Route::put('/tickets/{id}/update', [TicketController::class, 'update'])->name('tickets.update');
-    Route::get('/tickets/create', [TicketController::class, 'create'])->name('tickets.create');
-    Route::post('/tickets/store', [TicketController::class, 'store'])->name('tickets.store');
+    Route::delete('/tickets', [TicketController::class, 'destroy'])->middleware(['auth', 'verified'])->name('tickets.destroy');
+    Route::get('/tickets/{id}/show', [TicketController::class, 'show'])->middleware(['auth', 'verified'])->name('tickets.show');
+    Route::put('/tickets/{id}/time_update', [TicketController::class, 'timeUpdate'])->middleware(['auth', 'verified'])->name('tickets.time_update');
+    Route::patch('/tickets/{id}/status', [TicketController::class, 'updateStatus'])->middleware(['auth', 'verified'])->name('tickets.status_update');
+    Route::get('/tickets/{id}/edit', [TicketController::class, 'edit'])->middleware(['auth', 'verified'])->name('tickets.edit');
+    Route::put('/tickets/{id}/update', [TicketController::class, 'update'])->middleware(['auth', 'verified'])->name('tickets.update');
+    Route::get('/tickets/create', [TicketController::class, 'create'])->middleware(['auth', 'verified'])->name('tickets.create');
+    Route::post('/tickets/store', [TicketController::class, 'store'])->middleware(['auth', 'verified'])->name('tickets.store');
 
     Route::get('/clients/list', [ClientController::class, 'index'])->middleware(['auth', 'verified'])->name('clients.list');
 });
