@@ -9,6 +9,5 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/clients', [ClientController::class, 'api_index'])->name('api.clients.index');
-    Route::delete('/clients', [ClientController::class, 'api_destroy'])->name('api.clients.destroy');
+    Route::post('/clients', [ClientController::class, 'storeApi'])->name('api.clients.store');
 });

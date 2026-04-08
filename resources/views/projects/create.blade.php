@@ -9,10 +9,10 @@
         <h1>Create New Project</h1>
 
         <input type="text" name='name' placeholder="Project Name" class="inputBox" id="projectN-name"/>
-        <span class="error-msg titanic" id="projectN-name-em">Please enter the Project Name.</span>
+        <x-input-error :messages="$errors->get('name')" class="error-msg titanic" />
 
         <input type="text" name='description' placeholder="Descrpition" class="inputBox" id="projectN-context"/>
-        <span class="error-msg titanic" id="projectN-context-em">Please enter the technical context.</span>
+        <x-input-error :messages="$errors->get('description')" class="error-msg titanic" />
 
         <div class="full-width">
             <p><strong>Client</strong></p>
@@ -33,7 +33,7 @@
         </div>
 
         <input type="number" name='budgeted_hours' placeholder="Total Budgeted Hours (ex: 200)" class="inputBox" id="projectN-hours"/>
-        <span class="error-msg titanic" id="projectN-hours-em">Please enter the total budgeted hours.</span>
+        <x-input-error :messages="$errors->get('budgeted_hours')" class="error-msg titanic" />
         
         <div class="full-width">
             <p><strong>Coworkers</strong></p>

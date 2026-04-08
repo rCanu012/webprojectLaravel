@@ -9,10 +9,10 @@
         <h1>New Ticket</h1>
 
         <input type="text" name='name' placeholder="Ticket Name" class="inputBox" id="ticketN-name"/>
-        <span class="error-msg titanic" id="ticketN-name-em">Please enter the ticket name.</span>
+        <x-input-error :messages="$errors->get('name')" class="error-msg titanic" />
 
         <input type="text" name='description' placeholder="Description" class="inputBox" id="ticketN-description"/>
-        <span class="error-msg titanic" id="ticketN-description-em">Please enter a description.</span>
+        <x-input-error :messages="$errors->get('description')" class="error-msg titanic" />
 
         <div>
             <p><strong>Priority</strong></p>

@@ -16,29 +16,94 @@ class ClientController extends Controller
             ]);
     }
 
-    public function api_index()
-    {
-        $clients = Client::all();
-        return response()->json($clients);
-    }
-
-    public function api_destroy(Request $request)
+    public function destroy(Request $request)
     {
         $user = auth()->user();
 
-        $clientId = $request->input('id');
+        $validated = $request->validate([
+            'id' => ['required', 'integer', 'exists:clients,id'],
+        ]);
 
-        if (!$clientId || !\App\Models\Client::where('id', $clientId)->exists()) {
-            return response()->json(['message' => 'Client introuvable'], 404);
-        }
+        $client = Client::findOrFail($validated['id']);
 
         if ($user->role !== 'admin') {
-            return response()->json(['message' => 'Action non autorisée'], 403);
+            return redirect()->route('client.list');
         }
 
-        $client = \App\Models\Client::findOrFail($clientId);
         $client->delete();
 
-        return response()->json(['message' => 'Client supprimé avec succès'], 200);
+        return redirect()->route('clients.list');
+    }
+
+    public function edit($id)
+    {
+        $client = Client::find($id);
+        $user = auth()->user();
+
+        if ($user->role !== 'admin') {
+            return redirect->route('clients.list');
+        }
+
+        return view('clients.edit', [
+            "client" => $client,
+        ]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $client = Client::findOrFail($id);
+        $user = auth()->user();
+
+        if ($user->role !== 'admin') {
+            return redirect->route('clients.list');
+        }
+        
+        $validated = $request->validate([
+            'name'           => ['required', 'string', 'max:255'],
+            'email'      => ['required', 'email'],
+            'phone'      => ['required', 'string', 'max:20']
+        ]);
+
+        $client->update($validated);
+
+        return redirect()->route('clients.list');
+    }
+
+    public function show($id)
+    {
+        $client = Client::find($id);
+        $user = auth()->user();
+
+        if ($user->role !== 'admin') {
+            return redirect()->route('clients.list');
+        }
+
+        return view('clients.show', [
+            "client" => $client,
+        ]);
+    }
+
+    public function storeApi(Request $request)
+    {
+        $validated = $request->validate([
+            'name'  => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:clients,email'],
+            'phone' => ['required', 'string', 'max:20'],
+        ]);
+
+        $client = Client::create($validated);
+
+        return response()->json([
+            'message' => 'Client ajouté avec succès.',
+            'client'  => [
+                'id'          => $client->id,
+                'name'        => $client->name,
+                'email'       => $client->email,
+                'phone'       => $client->phone,
+                'show_url'    => route('clients.show', $client->id),
+                'edit_url'    => route('clients.edit', $client->id),
+                'destroy_url' => route('clients.destroy'),
+            ],
+        ], 201);
     }
 }

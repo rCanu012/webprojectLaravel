@@ -38,6 +38,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/tickets/store', [TicketController::class, 'store'])->middleware(['auth', 'verified'])->name('tickets.store');
 
     Route::get('/clients/list', [ClientController::class, 'index'])->middleware(['auth', 'verified'])->name('clients.list');
+    Route::delete('/clients', [ClientController::class, 'destroy'])->middleware(['auth', 'verified'])->name('clients.destroy');
+    Route::get('/clients/{id}/edit', [ClientController::class, 'edit'])->middleware(['auth', 'verified'])->name('clients.edit');
+    Route::put('/clients/{id}/update', [ClientController::class, 'update'])->middleware(['auth', 'verified'])->name('clients.update');
+    Route::post('/clients/store', [ClientController::class, 'store'])->middleware(['auth', 'verified'])->name('clients.store');
+    Route::get('/clients/{id}/show', [ClientController::class, 'show'])->middleware(['auth', 'verified'])->name('clients.show');
 });
 
 require __DIR__.'/auth.php';

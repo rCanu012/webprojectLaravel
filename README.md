@@ -1,59 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TicketOwl — README 
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Aperçu
+TicketOwl est une appli interne de suivi de projets, tickets et clients. Les ajouts principaux portent sur la gestion des clients (CRUD + création via modal), ainsi que l’édition/création de projets et de tickets.
 
-## About Laravel
+## Fonctionnalités ajoutées/modifiées
+- Gestion des clients (liste, détail, édition, suppression) avec contrôle d’accès admin côté contrôleur.
+- Création rapide d’un client depuis la page de liste via une modal + appel API JSON.
+- Formulaires enrichis pour la création/édition de projets (client, contrat, heures, coworkers).
+- Formulaire de création de ticket avec sélection du projet.
+- Page de login personnalisée (branding TicketOwl).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Flux “Nouveau client” (modal + API)
+1. Sur la page `Clients Directory`, bouton “New Client” ouvre une modal.
+2. Le formulaire envoie un `POST` JSON vers l’API protégée par Sanctum.
+3. En cas de succès, le client est injecté directement dans le tableau sans rechargement de page.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Fichiers concernés :
+- `resources/views/clients/list.blade.php`
+- `public/assets/js/clients-modal.js`
+- `routes/api.php`
+- `app/Http/Controllers/ClientController.php`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Routes web (ajouts/usage)
+Clients :
+- `GET /clients/list` → liste
+- `GET /clients/{id}/show` → détail
+- `GET /clients/{id}/edit` → édition
+- `PUT /clients/{id}/update` → update
+- `DELETE /clients` → suppression
 
-## Learning Laravel
+Projects & Tickets:
+- `GET /.../list` → liste
+- `GET /.../{id}/show` → détail
+- `GET /.../{id}/edit` → édition
+- `PUT /.../{id}/update` → update
+- `GET /.../create` → création
+- `GET /.../store` → création
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Tickets :
+- `PUT /tickets/{id}/time_update` → Mise à jour du temps passé sur le ticket
+- `PUT /tickets/{id}/status` -> Mis à jour du status du ticket
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Fichier : `routes/web.php`
 
-## Laravel Sponsors
+## Route API
+Clients :
+- `POST /api/clients` → création via JSON
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Fichier : `routes/api.php`
 
-### Premium Partners
+## Détails par fichiers clés
+- `app/Http/Controllers/ClientController.php`
+  - `index`, `show`, `edit`, `update`, `destroy` pour le CRUD clients.
+  - `storeApi` pour la création JSON utilisée par la modal.
+  - Vérification du rôle admin avant actions sensibles.
+- `resources/views/clients/list.blade.php`
+  - Tableau des clients + modal de création.
+  - Formulaire de suppression par client.
+- `resources/views/clients/edit.blade.php`
+  - Formulaire d’édition + bouton de suppression.
+- `resources/views/clients/show.blade.php`
+  - Détail client + suppression.
+- `public/assets/js/clients-modal.js`
+  - Ouverture/fermeture de la modal.
+  - Validation simple (champs requis).
+  - Envoi `fetch` JSON et injection dans le tableau.
+- `resources/views/projects/create.blade.php`
+  - Sélecteur client, contrat, heures budgétées, coworkers (multi-select).
+- `resources/views/projects/edit.blade.php`
+  - Idem création + pré-remplissage + suppression.
+- `resources/views/tickets/create.blade.php`
+  - Sélecteur de projet (affiche aussi le client).
+- `resources/views/auth/login.blade.php`
+  - Page login custom (logo + branding TicketOwl).
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Scripts front liés aux ajouts
+- `public/assets/js/clients-modal.js` (remplace l’ancienne logique `clients-list.js` supprimée)
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

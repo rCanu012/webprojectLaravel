@@ -17,17 +17,11 @@
 
             <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" 
                    class="inputBox" id="js_login-username" required autofocus />
-            
-            @if($errors->get('email'))
-                <span class="error-msg titanic">{{ $errors->first('email') }}</span>
-            @endif
+            <x-input-error :messages="$errors->get('email')" class="error-msg titanic" />
 
             <input type="password" name="password" placeholder="Password" 
                    class="inputBox" id="js_login-pwd" required />
-            
-            @if($errors->get('password'))
-                <span class="error-msg titanic">{{ $errors->first('password') }}</span>
-            @endif
+            <x-input-error :messages="$errors->get('password')" class="error-msg titanic" />
 
             @if (Route::has('password.request'))
                 <a class="fgtPwd" href="{{ route('password.request') }}">Forgot Password</a>

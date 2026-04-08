@@ -12,11 +12,11 @@
 
             <label for="projectE-name" class="form-label">Project Name</label>
             <input type="text" name="name" value="{{ $project->name }}" class="inputBox" id="projectE-name"/>
-            <span class="error-msg titanic" id="projectE-name-em">Please enter the project name.</span>
+            <x-input-error :messages="$errors->get('name')" class="error-msg titanic" />
 
             <label for="projectE-context" class="form-label">Functional / Technical Context</label>
             <input type="text" name="description" value="{{ $project->description }}" class="inputBox" id="projectE-context"/>
-            <span class="error-msg titanic" id="projectE-context-em">Please enter the technical context.</span>
+            <x-input-error :messages="$errors->get('description')" class="error-msg titanic" />
 
             <div class="full-width">
                 <p><strong>Client</strong></p>
@@ -37,7 +37,7 @@
 
             <label for="projectE-hours" class="form-label">Total Budgeted Hours</label>
             <input type="number" name='budgeted_hours' value="{{ $project->budgeted_hours }}" class="inputBox" id="projectE-hours"/>
-            <span class="error-msg titanic" id="projectE-hours-em">Please enter the total budgeted hours.</span>
+            <x-input-error :messages="$errors->get('budgeted_hours')" class="error-msg titanic" />
             
             <div class="full-width">
                 <p><strong>Coworkers</strong></p>
